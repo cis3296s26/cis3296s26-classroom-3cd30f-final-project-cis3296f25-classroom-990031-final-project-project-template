@@ -31,6 +31,9 @@ public class Main implements ApplicationListener {
     Texture idleSpriteSheet;
     Animation<TextureRegion> idle;
 
+    // Enemy (crow guy)
+    Karasu karasu;
+
     // Animation<TextureRegion> reversedWalkFrame;
 
     // Attack 1 with Blood Charge 2
@@ -89,6 +92,10 @@ public class Main implements ApplicationListener {
             jumpFrames[i] = tmp3[0][i];
         }
         jump = new Animation<>(0.075f, jumpFrames);
+
+        // enemy init
+        karasu = new Karasu();
+        karasu.create();
     }
 
     @Override
@@ -166,6 +173,9 @@ public class Main implements ApplicationListener {
 
         // draw background
         batch.draw(background, 0, 0, viewport.getWorldWidth(), viewport.getWorldHeight());
+
+        // enemy
+        karasu.draw(batch, time);
 
         // draw animated character keeping in mind the characters direction
         float drawX;
