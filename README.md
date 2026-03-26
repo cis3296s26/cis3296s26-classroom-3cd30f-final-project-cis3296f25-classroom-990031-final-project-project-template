@@ -1,28 +1,59 @@
-# Project Name
-Put here a short paragraph describing your project. 
-Adding an screenshot or a mockup of your application in action would be nice.  
+# SmartSplit
+SmartSplit is a web application that helps college roommates efficiently navigate shared living expenses from rent to groceries to fun night out spending! 
 
 ![This is a screenshot.](images.png)
-# How to run
-Provide here instructions on how to use your application.   
-- Download the latest binary from the Release section on the right on GitHub.  
-- On the command line uncompress using
+# How to run  
+- REQUIREMENTS
+  - Node.js
+  - npm
+  - MySQL
+1. Clone the repo using command  
 ```
-tar -xzf  
+git clone https://github.com/yourusername/smartsplit.git
+cd smartsplit 
 ```
-- On the command line run with
+2. Install dependencies
+- Backend
 ```
-./hello
+cd backend
+npm install
 ```
-- You will see Hello World! on your terminal. 
+- Frontend
+```
+cd ../frontend
+npm install
+```
+3. Set up the database
+- Use the file provided named schema.sql, make sure MySQL is running, then run:
+```
+SOURCE schema.sql;
+```
+This will automatically create the SmartSplit database and tables.
+4. Run the backend
+```
+cd ../backend
+node server.js
+```
+5. Run the frontend
+```
+cd ../frontend
+npm start
+```
+# 🛠️ How to Build
+Frontend
+```
+cd frontend
+npm run build
+```
+This creates an optimized production build in the build/ folder.
 
-# How to contribute
-Follow this project board to know the latest status of the project: [http://...]([http://...])  
+Backend
 
-### How to build
-- Use this github repository: ... 
-- Specify what branch to use for a more stable release or for cutting edge development.  
-- Use InteliJ 11
-- Specify additional library to download if needed 
-- What file and target to compile and run. 
-- What is expected to happen when the app start. 
+No build step is required for the backend. It can be run directly using Node.js.
+# Now you are ready to use SmartSplit!
+You can...
+  - Create a household
+  - Add members
+  - Log expenses
+  - View balances
+
