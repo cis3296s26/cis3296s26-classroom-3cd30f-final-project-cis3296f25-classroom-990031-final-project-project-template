@@ -1,28 +1,73 @@
-# Project Name
-Put here a short paragraph describing your project. 
-Adding an screenshot or a mockup of your application in action would be nice.  
+# Group Project Matching Tool
 
-![This is a screenshot.](images.png)
-# How to run
-Provide here instructions on how to use your application.   
-- Download the latest binary from the Release section on the right on GitHub.  
-- On the command line uncompress using
-```
-tar -xzf  
-```
-- On the command line run with
-```
-./hello
-```
-- You will see Hello World! on your terminal. 
+CIS 3296- gMatch
 
-# How to contribute
-Follow this project board to know the latest status of the project: [http://...]([http://...])  
+## Purpose
+The goal of gMatch is to simplify the process of forming student project teams by using structured survey data and configurable matching strategies. In many courses, team formation is either done manually by the instructor or left to students to organize themselves, which can lead to scheduling conflicts, unbalanced skill distribution, and students being left without a group.
 
-### How to build
-- Use this github repository: ... 
-- Specify what branch to use for a more stable release or for cutting edge development.  
-- Use InteliJ 11
-- Specify additional library to download if needed 
-- What file and target to compile and run. 
-- What is expected to happen when the app start. 
+gMatch provides a lightweight web-based system where students submit their availability and technical skills through a short survey. The system then uses strategy-driven algorithms to generate balanced teams that maximize schedule compatibility and distribute skills across groups.
+
+From the instructor’s perspective, the system provides tools to generate, review, and adjust teams before publishing the final assignments. By separating the team formation logic into interchangeable strategies, the system also allows instructors to choose the grouping approach that best fits the needs of their course.
+
+Overall, the vision of gMatch is to create a simple, transparent, and extensible tool that improves collaboration in project-based courses while demonstrating sound software design principles.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Monorepo** | Turborepo |
+| **Frontend** | Next.js (App Router), React, Tailwind CSS, shadcn/ui |
+| **Backend** | Node.js, Express.js (JavaScript) |
+| **Real-Time** | Socket.io |
+| **Database** | MongoDB Atlas + Mongoose |
+| **Auth** | NextAuth.js (Google + GitHub OAuth) |
+
+## Project Board
+https://github.com/orgs/cis3296s26/projects/32/views/1
+
+## Project Structure
+
+```
+gmatch/
+├── apps/
+│   ├── web/          # Next.js frontend (port 3000)
+│   └── server/       # Express backend  (port 5001)
+├── packages/
+│   └── types/        # Shared JSDoc-annotated type definitions
+├── turbo.json
+└── package.json
+```
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+
+- MongoDB Atlas account (or local MongoDB)
+
+### Setup
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Copy environment variables
+cp .env.example .env
+# Then fill in your MongoDB URI, OAuth credentials, etc.
+
+# 3. Start both apps (frontend + backend)
+npm run dev
+```
+
+- **Frontend:** http://localhost:3000
+- **Backend:** http://localhost:5001
+- **Health Check:** http://localhost:5001/api/health
+
+## Environment Variables
+
+See `.env.example` for all required variables:
+- `MONGODB_URI` — MongoDB Atlas connection string
+- `NEXTAUTH_SECRET` — Secret for NextAuth.js sessions
+- `NEXTAUTH_URL` — Frontend URL (default: http://localhost:3000)
+- `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` — GitHub OAuth app credentials
+- `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` — Google OAuth app credentials
+- `NEXT_PUBLIC_API_URL` — Express backend URL (default: http://localhost:5001)
