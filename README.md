@@ -1,28 +1,30 @@
-# Project Name
-Put here a short paragraph describing your project. 
-Adding an screenshot or a mockup of your application in action would be nice.  
+# BloodBound: 2D Platformer
+   For bored gamers who are looking for something fun in their spare time, without spending any money, Bloodbound is a new 2D platformer that is fully free and open source. Unlike other platformers from publishers like Nintendo, which come at a high cost, Bloodbound is free and accessible to all who wish to play or contribute.  
 
-![This is a screenshot.](images.png)
-# How to run
-Provide here instructions on how to use your application.   
-- Download the latest binary from the Release section on the right on GitHub.  
-- On the command line uncompress using
-```
-tar -xzf  
-```
-- On the command line run with
-```
-./hello
-```
-- You will see Hello World! on your terminal. 
+## How to run
+
+**This GitHub Repository > Releases > Select the most recent release**
+
+### **MacOS:**
+- For M-Chips, download a .dmg file that begins with "GameDemo-macM1"
+- For Intel-Chips, download a .dmg file that begins with "GameDemo-macX64"
+
+Unpack the .dmg file and drag the .app file (game) to your desktop.
+
+### **Windows:**
+- Download "release.1.zip", extract and run the .exe file.
+
+### Quick Links:
+- Download Windows Game Version: https://tinyurl.com/bbound2
+
+_**Enjoy!**_
 
 # How to contribute
-Follow this project board to know the latest status of the project: [http://...]([http://...])  
+Needed resources:
+- Tiled (for map editing)
+- LibGDX for the project
+- Most recent JRE
+- launch4j to bundle and release
 
-### How to build
-- Use this github repository: ... 
-- Specify what branch to use for a more stable release or for cutting edge development.  
-- Use InteliJ 11
-- Specify additional library to download if needed 
-- What file and target to compile and run. 
-- What is expected to happen when the app start. 
+
+Follow this project board to know the latest status of the project: [https://github.com/orgs/cis3296s26/projects/27/views/2]
