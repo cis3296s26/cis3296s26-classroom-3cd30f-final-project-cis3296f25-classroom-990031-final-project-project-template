@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins');
+
+/* Root element defines color palette. */
+:root{
+    --base-clr: rgb(19, 19, 19);
+    --line-clr: rgb(0, 204, 255);
+    --hover-base-clr: rgb(34, 32, 32);
+    --text-clr: white;
+    --accent-clr: rgb(0, 204, 255);
+    --secondary-text-clr: rgb(145, 145, 145);
+    --hover-accent-clr: rgb(0, 255, 234);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    font-family: Poppins, 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5rem;
+}
+
+/* Body for the homepage. */
+.homepage_body{
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+    /*  Set minimum height to the full height of the user's screen. */
+    min-height: 100vh;
+    /* Grid will have two columns, one of automatic size, the other grows and shrinks depending on how much space there is.*/
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+/* Format the sidebar. Stretch the whole page, and apply padding. Give a border-right to make it look separate from page. Make sure that 
+sidebar stays in place when scrolling.*/
+#sidebar{
+    background-color: var(--base-clr);
+    border-right: 2px solid var(--line-clr);
+    box-sizing: border-box;
+    height: 100vh;
+    width: 250px;
+    padding: 2.5px 10px;
+    /* Sets sticking point of sidebar to top edge of viewpoint. And viewpoint always follows you, it's where one views. */
+    position: sticky;
+    top: 0;
+    align-self: start;
+}
+
+/* Removes the bullet points. */
+#sidebar ul{
+    list-style: none;
+}
+
+/* First list item in unordered list, the logo, uses flexbox layout with flex end to have it oriented on the right side. */
+#sidebar > ul > li:first-child{
+    text-align: center;
+}
+
+/* Style the logo, this may change if decide to put picture of logo instead of text. */
+#sidebar .logo{
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.25px;
+    text-align: center;
+    margin-left: 25px;
+    color: var(--accent-clr);
+}
+
+/* Style the class we apply to the li and which holds the current website link. Highlights the current link. */
+#sidebar ul li.active a{
+    color: var(--accent-clr);
+}
+
+/* Highlights the current svg icon selected. */
+#sidebar ul li.active a svg{
+    fill: var(--accent-clr);
+}
+
+/* All share the same style because they should be consistent.*/
+#sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
+    border-radius: 1em;
+    padding: 0.65em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+#sidebar a, #sidebar .dropdown-btn {
+    color: var(--text-clr);
+}
+
+/* .dropdown-btn buttons are not anchor tags so they need additional information so that they remain the same. */
+.dropdown-btn{
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Prevent changes to size of icons and have them be the same color as the text. */
+#sidebar svg{
+    flex-shrink: 0;
+    fill: var(--text-clr);
+}
+
+/* Style the spans in anchor tags and dropdown buttons the same. Make sure they fill the parent element so svg icon goes to the right. */
+#sidebar a span, #sidebar .dropdown-btn span{
+    flex-grow: 1;
+}
+
+/* Give the sidebar links and dropdowns a different color when hovering over them with the cursor. */
+#sidebar a:hover, #sidebar .dropdown-btn:hover{
+    background-color: var(--hover-base-clr);
+}
+
+/* Use grid to handle one child element. Control height of grid row to do this and set it to 0fr. Meaning it has no height. */
+#sidebar .sub-menu{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 300ms;
+}
+
+/* Div has overflow hidden as it hides elements that don't fit in the container. */
+#sidebar .sub-menu > div{
+    overflow: hidden;
+}
+
+/* Don't show the submenu unless you override the grid-template-rows value to be 1fr. Which adjusts automatically like height auto when the 
+submenu should be shown. */
+#sidebar .sub-menu.show{
+    grid-template-rows: 1fr;
+}
+
+/* Make the rotation of arrow svg visible by making it delayed. */
+.dropdown-btn svg{
+    transition: 200ms;
+}
+
+/* Rotate the svg arrow when a submenu is toggled. */
+.rotate svg:last-child{
+    rotate: -180deg;
+}
+
+/* Anchor tags in submenu padded to have indentation. */
+#sidebar .sub-menu a{
+    padding-left: 2em;
+}
+
+/* Sidebar buttom two buttons styling, no matter if user is logged in or not. */
+#sidebar a.profile-btn, #sidebar a.login-btn {
+    background-color: var(--secondary-text-clr);
+    color: var(--text-clr);
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    display: block;
+    margin: 5px auto;
+    width: 225px;
+}
+
+#sidebar a.profile-btn:hover,  #sidebar a.login-btn:hover {
+    background-color: var(--hover-base-clr);
+    border: none var(--hover-base-clr);
+}
+
+#sidebar a.logout-btn, #sidebar a.signup-btn {
+    background-color: var(--accent-clr);
+    color: var(--text-clr);
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    display: block;
+    margin: 5px auto;
+    width: 225px;
+}
+#sidebar a.logout-btn:hover, #sidebar a.signup-btn {
+    background-color: var(--accent-clr);
+    border: none var(--hover-accent-clr);
+}
+
+
+/* Styles the toggle btn, may change logo text to a picture logo later. */
+#toggle-btn{
+    margin-left: auto;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0.9em;
+}
+
+/* Main is a wrapper for the non-sidebar elements of the body in pages with a sidebar. All elements have a 20 pixel margin in all directions. */
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Flex puts the elements of this container, div chess_board horizontally. So, the img in chess_board is on the left in one column, and
+the get_started class is on the right side as it's also in the container. flex-wrap: nowrap forces elements to stay on the same line, and
+justify-content: center; to center elements in the display, the pair of display: flex, for each div.*/
+div.chess_board, div.play, div.learn, div.puzzles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 40px gap, preferrably 6% of screen width and max of 80 pixels. */
+    gap: clamp(40px, 6vw, 120px);
+    flex-wrap: nowrap;
+}
+
+
+/* Below is the condensed CSS functions for homepage body tags all together as opposed to initially having them as separate functions.
+Forgot/didn't realize that the text wrapping is automatic in html, so the h2s and p.second_line were deleted for certain divs. Corresponding lines in
+the html file have also been removed.*/
+
+
+/* Provided a max width for every homepage body div so text doesn't stretch across different displays. */
+div.get_started, div.home_play, div.home_learn, div.home_puzzles {
+    text-align: center;
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /* Sets a limit on the width of the element to fit all screen sizes. */
+    max-width: 500px;
+}
+
+/* Styles the images for each homepage body div. */
+div.chess_board img, div.play img, div.learn img, div.puzzles img {
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /* Sets a limit on the width of the element to fit all screen sizes. */
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+/* Styles the headers for each homepage body header. */
+div.get_started h1, div.home_play h1, div.home_learn h1, div.home_puzzles h1{
+    text-align: center;
+    font-size: 42px;
+    margin: 20px 0;
+    line-height: 1.2;
+}
+
+/* Styles <p> tag of each homepage body div. */
+div.get_started p.first_line, div.home_play p.first_line, div.home_learn p.first_line, div.home_puzzles p.first_line {
+    margin-top: 24px;
+    color: var(--secondary-text-clr);
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+/* Styles all homepage body buttons. */
+div.get_started .getStarted-btn, div.home_play .play-btn, div.home_learn .learn-btn, div.home_puzzles .puzzles-btn{
+    background-color: var(--accent-clr);
+    color: var(--text-clr);
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 12px;
+    font-size: 24px;
+    display: block;
+    /* Centers button. */
+    margin: 30px auto; 
+    padding: 18px 32px;
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /* Sets a limit on the width of the element to fit all screen sizes. */
+    max-width: 420px;
+}
+
+/* Styles all homepage body buttons when hovering over them with cursor. */
+div.get_started .getStarted-btn:hover, div.home_play .play-btn:hover, div.home_learn .learn-btn:hover, div.home_puzzles .puzzles-btn:hover {
+    background-color: var(--hover-accent-clr);
+    border: none solid var(--hover-accent-clr);
+}
+
+/* Set a top margin of 40px for each homepage div to match the top margin of the get_started div. */
+div.play {
+    margin-top: 40px;
+}
+
+div.learn {
+    margin-top: 40px;
+}
+
+div.puzzles {
+    margin-top: 40px;
+}
+
+/* Get Started Page (Sign-Up) and Login Page styling. Combined the CSS styling for each page's html. Needed to create classes for the bodies of different pages so they may have different layouts. */
+.get_started_body, .login_body {
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+    /*  Set minimum height to the full height of the user's screen. */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div.get_started_page, div.login_page {
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /*  Set minimum height to the full height of the user's screen. */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(24px, 4vw, 48px);
+}
+
+div.get_started_signup_or_login, div.login_form {
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /* Sets a limit on the width of the element to fit all screen sizes. */   
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;  
+    gap: 12px;   
+}
+
+div.get_started_signup_or_login h1, div.login_form h1, div.profile_page h1{
+    color: var(--text-clr);
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    text-align: center;
+    line-height: 1.2;
+}
+
+div.get_started_signup_or_login h1 a.get_started_homepage_redirect, div.login_form h1 a.login_homepage_redirect{
+    color: var(--accent-clr);
+    text-decoration: none;
+    font: inherit;
+}
+
+div.get_started_signup_or_login h1 a.get_started_homepage_redirect:hover, div.login_form h1 a.login_homepage_redirect:hover{
+    color: var(--hover-accent-clr);
+    text-decoration: none;
+}
+
+div.get_started_signup_or_login form, div.login_form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+}
+
+div.get_started_signup_or_login input, div.login_form input {
+    width: 100%;
+    padding: 10px 12px;     
+    border-radius: 10px;
+    border: 1px solid var(--line-clr);
+    background-color: var(--hover-base-clr);
+    color: var(--text-clr);
+    font-size: 0.95rem;
+}
+
+div.get_started_signup_or_login input::placeholder, div.login_form input::placeholder {
+    color: var(--secondary-text-clr);
+}
+
+.get-started-create-account-btn, .login-form-btn {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: var(--accent-clr);
+    color: var(--text-clr);
+    border: none;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.get-started-create-account-btn:hover, .login-form-btn:hover {
+    background-color: var(--hover-accent-clr);
+    border: none var(--hover-accent-clr);    
+}
+
+div.get_started_signup_or_login p, div.login_form p {
+    text-align: center;
+}
+
+div.get_started_signup_or_login p, div.get_started_signup_or_login a, div.login_form p, div.login_form a {
+    color: var(--secondary-text-clr);
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+div.get_started_signup_or_login p, div.get_started_signup_or_login a:hover, div.login_form p, div.login_form a:hover {
+    color: var(--text-clr);
+}
+
+.authentication-error {
+    color: #ff6b6b;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* Body for pages with column elements and a sidebar. */
+.settings_body, .profile_body {
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+    /*  Set minimum height to the full height of the user's screen. */
+}
+/* Styling for pages with column elements and a sidebar. */
+div.settings_page, div.profile_page {
+    /* This class fits to the entire width of the screen. */
+    width: 100%;
+    /* Sets a limit on the width of the element to fit all screen sizes. */   
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;   
+    /* THIS NEEDS CONFIGURATION */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
