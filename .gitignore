@@ -1,0 +1,8 @@
+# Cache Folder
+/__pycache__/
+
+# Database file
+speechchess.db
+
+# Local secrets
+.env
