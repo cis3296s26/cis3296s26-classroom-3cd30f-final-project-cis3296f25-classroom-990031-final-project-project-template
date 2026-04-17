@@ -1,0 +1,14 @@
+TileMap
+Sprite2D
+ColorRect
+CollisionShape2D
+Area2D
+StaticBody2D
+Camera2D
+CharacterBody2D
+CanvasLayer
+Node
+Control
+Timer
+RayCast2D
+AnimatedSprite2D
