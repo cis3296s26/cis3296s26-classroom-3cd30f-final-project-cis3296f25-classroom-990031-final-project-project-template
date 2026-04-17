@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.pyc
+.log
+db.sqlite3 
+localDataBackup.json
+.vscode/
