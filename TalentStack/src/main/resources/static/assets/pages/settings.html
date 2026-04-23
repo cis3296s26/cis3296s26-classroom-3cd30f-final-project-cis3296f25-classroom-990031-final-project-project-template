@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - TalentStack</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/profile.css">
+    <link rel="icon" href="/assets/resources/logo/best(1).svg" type="image/svg+xml">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="navbar-left">
+        <a href="/">
+            <img src="/assets/resources/logo/best(1).svg" alt="Logo" class="logo">
+        </a>
+        <input type="text" placeholder="Search" class="search-bar">
+    </div>
+
+    <nav class="navbar-nav">
+        <a href="/assets/pages/dashboard.html">My Dashboard</a>
+        <a href="/assets/pages/jobs.html">Browse Jobs</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">Career Prep</button>
+            <div class="dropdown-content">
+                <a href="/assets/pages/applications.html">Application Status</a>
+                <a href="/assets/pages/dashboard.html">Interview Prep</a>
+                <a href="/assets/pages/calendar.html">Calendar</a>
+            </div>
+        </div>
+
+        <a href="/assets/pages/messages.html">Messaging</a>
+        <a href="/assets/pages/notifications.html">Notifications</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">Profile</button>
+            <div class="dropdown-content">
+                <a href="/assets/pages/profile.html">Profile</a>
+                <a href="/assets/pages/settings.html">Settings</a>
+                <a href="#" data-action="logout">Sign Out</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="page">
+    <div class="page-header">
+        <h1>Settings</h1>
+    </div>
+
+    <div class="settings-shell">
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Personal Information & Demographics</span>
+                <button class="card-edit" id="editDemographicsBtn" type="button">Edit</button>
+            </div>
+            <div class="about-text">
+                <p><strong>Gender:</strong> <span id="displayGender">Not set</span></p>
+                <p><strong>Race/Ethnicity:</strong> <span id="displayRaces">None</span></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">General Preferences</span>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-body">
+                        <div class="timeline-title">Language</div>
+                        <button class="card-edit" id="editLanguageBtn" type="button">Edit</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-body">
+                        <div class="timeline-title">Privacy</div>
+                        <button class="card-edit" id="editPrivacyBtn" type="button">Edit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Display</span>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-body">
+                    <div class="timeline-title">
+                        Dark Mode:
+                        <span id="darkModeStatus" class="settings-inline-status">OFF</span>
+                    </div>
+                    <button class="card-edit" id="editDarkModeBtn" type="button">Edit</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Account Management</span>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-body">
+                        <div class="timeline-title">Change Password</div>
+                        <button class="card-edit" id="editPasswordBtn" type="button">Edit</button>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-body">
+                        <div class="timeline-title">Delete Account</div>
+                        <button class="card-edit" id="deleteAccountBtn" type="button">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle"></span>
+            <button class="modal-close" id="closeModalBtn" type="button">Ã—</button>
+        </div>
+
+        <div id="modalBody"></div>
+
+        <div class="modal-footer">
+            <button class="btn-outline" id="cancelModalBtn" type="button">Cancel</button>
+            <button class="btn-primary" id="saveModalBtn" type="button">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<script src="/assets/js/auth-session.js"></script>
+<script src="/assets/js/auth-api.js"></script>
+<script src="/assets/js/settings-page.js"></script>
+<script src="/assets/js/nav.js"></script>
+</body>
+
+</html>
