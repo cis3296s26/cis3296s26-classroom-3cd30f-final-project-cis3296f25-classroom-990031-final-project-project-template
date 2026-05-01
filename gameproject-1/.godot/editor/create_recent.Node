@@ -1,0 +1,14 @@
+CollisionShape2D
+Area2D
+RayCast2D
+AnimatedSprite2D
+CharacterBody2D
+Marker2D
+Node2D
+Node
+AudioStreamPlayer2D
+AudioListener2D
+Timer
+Sprite2D
+Panel
+Label
