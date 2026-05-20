@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <!--Embed the script tag for app.js. Use defer so js code will wait for the html code to finish loading-->
+    <script type="text/javascript" src="/static/app.js?v=20260407b" defer></script>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <script>
+        window.speechChessSettings = {
+            narratorEnabled: {{ settings["narrator_enabled"] | tojson }},
+            voiceInputEnabled: {{ settings["voice_input_enabled"] | tojson }},
+            masterVolume: {{ settings["master_volume"] | tojson }},
+            narratorVolume: {{ settings["narrator_volume"] | tojson }},
+            musicVolume: {{ settings["music_volume"] | tojson }},
+            soundEffectsVolume: {{ settings["sound_effects_volume"] | tojson }}
+        };
+    </script>
+    <!--Announces this string upon loading of home page.-->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (typeof speakText === "function") {
+                speakText("Play AI page. The sidebar to navigate to other pages is found on the left side of the screen. May use voice input to navigate this page.");
+            }
+        });
+    </script>
+</head>
+<body class="homepage_body">
+    <aside id="sidebar">
+        <ul>
+            <li>
+                <span class="logo">SpeechChess</span>
+            </li>
+            <li>
+                <a href="/" data-narrate="Home">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M240-200h120v-200q0-17 11.5-28.5T400-440h160q17 0 28.5 11.5T600-400v200h120v-360L480-740 240-560v360Zm-80 0v-360q0-19 8.5-36t23.5-28l240-180q21-16 48-16t48 16l240 180q15 11 23.5 28t8.5 36v360q0 33-23.5 56.5T720-120H560q-17 0-28.5-11.5T520-160v-200h-80v200q0 17-11.5 28.5T400-120H240q-33 0-56.5-23.5T160-200Zm320-270Z"/></svg>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="/play/play" data-narrate="Play Now">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Zm80-207Zm0 134 210-134-210-134v268Z"/></svg>
+                    <span>Play Now</span>
+                </a>
+            </li>
+            <li>
+                <a href="/play/play_online" data-narrate="Play Online">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M762-96 645-212l-60 60q-11 11-28 11t-28-11q-23-23-23-57t23-57l169-169q23-23 57-23t57 23q11 11 11 28t-11 28l-60 60 116 117q12 12 12 28t-12 28l-50 50q-12 12-28 12t-28-12Zm106-616L426-270l5 4q23 23 23 57t-23 57q-11 11-28 11t-28-11l-60-60L198-96q-12 12-28 12t-28-12l-50-50q-12-12-12-28t12-28l116-117-60-60q-11-11-11-28t11-28q23-23 57-23t57 23l4 5 431-431q11-11 25.5-17t30.5-6h87q17 0 28.5 11.5T880-844v103q0 8-3 15.5t-9 13.5ZM334-583l24-23 23-24-23 24-24 23Zm-85 28L103-701q-11-11-17-25.5T80-757v-87q0-17 11.5-28.5T120-884h87q16 0 30.5 6t25.5 17l147 147q12 12 11.5 28T409-658q-12 11-28 11.5T353-658L207-804h-47v47l146 146q11 11 11 27.5T306-555q-12 12-28.5 12T249-555Zm121 228 430-430v-47h-47L323-374l47 47Zm0 0-24-23-23-24 23 24 24 23Z"/></svg>
+                    <span>Play Online</span>
+                </a>
+            </li>
+            <li class="active">
+                <a href="/play/play_ai" data-narrate="Play AI">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M160-360q-50 0-85-35t-35-85q0-50 35-85t85-35v-80q0-33 23.5-56.5T240-760h120q0-50 35-85t85-35q50 0 85 35t35 85h120q33 0 56.5 23.5T800-680v80q50 0 85 35t35 85q0 50-35 85t-85 35v160q0 33-23.5 56.5T720-120H240q-33 0-56.5-23.5T160-200v-160Zm242.5-97.5Q420-475 420-500t-17.5-42.5Q385-560 360-560t-42.5 17.5Q300-525 300-500t17.5 42.5Q335-440 360-440t42.5-17.5Zm240 0Q660-475 660-500t-17.5-42.5Q625-560 600-560t-42.5 17.5Q540-525 540-500t17.5 42.5Q575-440 600-440t42.5-17.5ZM320-280h320v-80H320v80Zm-80 80h480v-480H240v480Zm240-240Z"/></svg>
+                    <span>Play AI</span>
+                </a>
+            </li>
+            <li>
+                <a href="/play/play_friends" data-narrate="Play a Friend">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M711-480Zm209 80H737q-3-21-9.5-41T711-480h126q-4-7-9-12t-12-9q-26-15-59.5-22t-76.5-7h-3q-20-23-43.5-40T582-599q23-5 47.5-8t50.5-3q53 0 99 11t86 32q26 14 40.5 41.5T920-463v63ZM680-640q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T720-760q0-17-11.5-28.5T680-800q-17 0-28.5 11.5T640-760q0 17 11.5 28.5T680-720Zm0-40ZM249-480ZM40-400v-63q0-35 14.5-62.5T95-567q40-21 86-32t99-11q26 0 50.5 3t47.5 8q-28 12-51.5 29T283-530h-3q-43 0-76.5 7T144-501q-7 4-12 9t-9 12h126q-10 19-16.5 39t-9.5 41H40Zm240-240q-50 0-85-35t-35-85q0-50 35-85t85-35q50 0 85 35t35 85q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T320-760q0-17-11.5-28.5T280-800q-17 0-28.5 11.5T240-760q0 17 11.5 28.5T280-720Zm0-40Zm200 480q-33 0-56.5-23.5T400-360v-120q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480v120q0 33-23.5 56.5T480-280ZM450-80v-82q-72-11-121-67t-49-131h60q0 58 41 99t99 41q58 0 99-41t41-99h60q0 75-49 131t-121 67v82h-60Z"/></svg>
+                    <span>Play a Friend</span>
+                </a>
+            </li>
+            <li>
+                <a href="/sidebar/faq" data-narrate="Frequently asked questions">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M513.5-254.5Q528-269 528-290t-14.5-35.5Q499-340 478-340t-35.5 14.5Q428-311 428-290t14.5 35.5Q457-240 478-240t35.5-14.5ZM442-394h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>
+                    <span>FAQ</span>
+                </a>
+            </li>
+            {% if user_email %}
+            <li>
+                <a href="/sidebar/settings" data-narrate="Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm7-80h79l14-106q31-8 57.5-23.5T639-327l99 41 39-68-86-65q5-14 7-29.5t2-31.5q0-16-2-31.5t-7-29.5l86-65-39-68-99 42q-22-23-48.5-38.5T533-694l-13-106h-79l-14 106q-31 8-57.5 23.5T321-633l-99-41-39 68 86 64q-5 15-7 30t-2 32q0 16 2 31t7 30l-86 65 39 68 99-42q22 23 48.5 38.5T427-266l13 106Zm42-180q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm-2-140Z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li>
+                <a href="/play/play_online" data-narrate="Play Online" class="button elo-btn">{{ user_rating }} ELO</a>
+            </li>
+            <li>
+                <a href="/user_authentication/profile" data-narrate="Profile" class="button profile-btn">Profile</a>
+            </li>
+            <li>
+                <a href="/logout" data-narrate="Logout" class="button logout-btn">Logout</a>
+            </li>
+            {% else %}
+            <li>
+                <a href="/user_authentication/login" data-narrate="Login" class="button login-btn">Login</a>
+            </li>
+            <li>
+                <a href="/user_authentication/get_started" data-narrate="Signup" class="button signup-btn">Sign-Up</a>
+            </li>
+            {% endif %}
+        </ul>
+    </aside>
+    <link rel="stylesheet" href="/static/chess/chessboard.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/static/chess/chessboard.min.js"></script>
+    <script src="/static/voice.js?v=20260421c" defer></script>
+
+</head>
+
+<main>
+<div class="main-content">
+<!--Lobby-->
+
+    <div class="page-center">
+<div id="ai-lobby">
+    <h2>Play vs AI</h2>
+    <p class="subtitle">Choose your difficulty to begin. You play as White.</p>
+
+    <p class="section-label">Difficulty</p>
+    <div class="difficulty-grid">
+        <button class="diff-btn selected" id="diff-easy" onclick="selectDifficulty('easy', this)">
+            <span class="diff-label">Easy</span>
+        </button>
+        <button class="diff-btn" id="diff-medium" onclick="selectDifficulty('medium', this)">
+            <span class="diff-label">Medium</span>
+        </button>
+        <button class="diff-btn" id="diff-hard" onclick="selectDifficulty('hard', this)">
+            <span class="diff-label">Hard</span>
+        </button>
+    </div>
+
+    <button id="start-ai-btn" onclick="startAiGame()">Start game</button>
+
+    <audio id="backgroundMusic" loop>
+        <source src="/static/Sounds/senormusica81-daytime-smooth-jazz-2025-2-458721.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<!--Game-->
+<div id="game-area" style="display:none;">
+    <div class="game-header">
+        <span class="difficulty-badge" id="difficulty-badge">EASY</span>
+        <span id="turn-indicator">Your turn</span>
+    </div>
+    <div id="ai-thinking"></div>
+
+    <div class="board-wrapper">
+        <div id="captured-top" class="captured-pieces"></div>
+        <div id="board" style="width: 450px; height: 450px;"></div>
+        <div id="captured-bottom" class="captured-pieces"></div>
+    </div>
+
+    <div class="controls-row">
+        <button class="ctrl-btn primary" id="voiceModeButton" type="button" onclick="startVoiceInput()">Start voice session</button>
+        <button class="ctrl-btn" type="button" onclick="submitVoiceMove()">Parse transcript</button>
+        <button class="ctrl-btn" type="button" onclick="undoAiGameMove()">Undo</button>
+        <button class="ctrl-btn danger" onclick="resignAiGame()">Resign</button>
+    </div>
+
+    <textarea id="voiceTranscript" rows="2" placeholder="Transcript appears here for debugging or manual parsing."></textarea>
+    <pre id="voiceMove">Say "Speech Chess e4" or "highlight e2". Say "submit move" or "confirm" to play a pending move.</pre>
+
+    <div class="log-container">
+        <h3>Moves</h3>
+        <div id="game-log"></div>
+    </div>
+</div>
+        </div>
+    <main>
+<script>
+    function capturedFromFen(fen) {
+        const pos = fen.split(' ')[0];
+        const start = { p: 8, r: 2, n: 2, b: 2, q: 1 };
+        const cnt = {};
+        for (const ch of pos) { if (/[prnbqPRNBQ]/.test(ch)) cnt[ch] = (cnt[ch] || 0) + 1; }
+        const order = ['q', 'r', 'b', 'n', 'p'];
+        const byBlack = [], byWhite = [];
+        for (const pt of order) {
+            const mW = start[pt] - (cnt[pt.toUpperCase()] || 0);
+            for (let i = 0; i < mW; i++) byBlack.push(pt.toUpperCase());
+            const mB = start[pt] - (cnt[pt] || 0);
+            for (let i = 0; i < mB; i++) byWhite.push(pt);
+        }
+        return { byBlack, byWhite };
+    }
+
+    function renderCaptured(fen) {
+        if (!fen) return;
+        const { byBlack, byWhite } = capturedFromFen(fen);
+        const toHtml = syms => syms.map(s => {
+            const c = s === s.toUpperCase() ? 'w' : 'b';
+            return `<img src="/static/chess/img/chesspieces/wikipedia/${c}${s.toUpperCase()}.png">`;
+        }).join('');
+        document.getElementById('captured-top').innerHTML = toHtml(byBlack);
+        document.getElementById('captured-bottom').innerHTML = toHtml(byWhite);
+    }
+
+    // Lobby
+    let selectedDifficulty = "easy";
+    const playerColor = "white";  // always white
+
+    function selectDifficulty(level, btn) {
+        document.querySelectorAll(".diff-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedDifficulty = level;
+    }
+
+    // State
+    let chess = null;
+    let gameOver = false;
+    let playerTurn = true;
+    let lastHistoryLength = 0;
+    let legalMoves = [];
+
+    window.highlightLegalMovesForSquare = function (source) {
+        if (gameOver || !playerTurn) {
+            clearLegalMoveHighlights("board");
+            return 0;
+        }
+
+        return highlightLegalMoveDestinations("board", legalMoves, source);
+    };
+
+    window.clearVoiceMoveHighlights = function () {
+        clearLegalMoveHighlights("board");
+    };
+
+    // FEN chess board
+    function parseFenBoard(fen) {
+        const positionPart = fen.split(" ")[0];
+        const rows = positionPart.split("/");
+        const board = [];
+        for (const row of rows) {
+            const r = [];
+            for (const ch of row) {
+                const n = parseInt(ch);
+                if (!isNaN(n)) {
+                    for (let k = 0; k < n; k++) r.push(null);
+                } else {
+                    r.push(ch);
+                }
+            }
+            board.push(r);
+        }
+        return board;
+    }
+
+    function squarePiece(board, square) {
+        const file = square.charCodeAt(0) - 97;
+        const rank = 8 - parseInt(square[1]);
+        if (rank < 0 || rank > 7 || file < 0 || file > 7) return null;
+        return board[rank][file];
+    }
+
+    function squareIsAttacked(board, square, isWhiteAttacking) {
+        const file = square.charCodeAt(0) - 97;
+        const rank = 8 - parseInt(square[1]);
+
+        for (let r = 0; r < 8; r++) {
+            for (let f = 0; f < 8; f++) {
+                const piece = board[r][f];
+                if (!piece) continue;
+
+                const pieceIsWhite = piece === piece.toUpperCase();
+                if (pieceIsWhite === isWhiteAttacking) {  // Only check pieces that match the attacking side
+                    const df = Math.abs(f - file);
+                    const dr = Math.abs(r - rank);
+                    const pieceType = piece.toLowerCase();
+
+                    if (pieceType === 'p') {
+                        // Pawns attack diagonally forward
+                        const direction = pieceIsWhite ? -1 : 1;
+                        if (dr === 1 && df === 1 && (r - rank === direction)) return true;
+                    }
+                    if (pieceType === 'n') {
+                        if ((df === 1 && dr === 2) || (df === 2 && dr === 1)) return true;
+                    }
+                    if (pieceType === 'k') {
+                        if (df <= 1 && dr <= 1) return true;
+                    }
+                    if (pieceType === 'r' && (df === 0 || dr === 0)) return true;
+                    if (pieceType === 'b' && df === dr) return true;
+                    if (pieceType === 'q' && (df === dr || df === 0 || dr === 0)) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    const PIECE_VALUE = {
+        'p': 1, 'P': 1,  // pawn
+        'n': 3, 'N': 3,  // knight
+        'b': 3, 'B': 3,  // bishop
+        'r': 5, 'R': 5,  // rook
+        'q': 9, 'Q': 9,  // queen
+        'k': 0, 'K': 0,  // king
+    };
+
+    // Easy: always captures, otherwise random
+    async function getEasyMove(legalMoves, board) {
+        const captures = legalMoves.filter(m => squarePiece(board, m.substring(2, 4)) !== null);
+        const pool = captures.length > 0 ? captures : legalMoves;
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    // Medium: pick capture with highest target piece value; random otherwise
+    async function getMediumMove(legalMoves, board) {
+        let bestMoves = [];
+        let bestValue = -1;
+
+        for (const move of legalMoves) {
+            const movingPiece = squarePiece(board, move.substring(0, 2));
+            let moveValue = 0;
+
+            if (movingPiece === 'k') {
+                moveValue -= 3;
+            }
+
+            const dest = move.substring(2, 4);
+            const target = squarePiece(board, dest);
+            if (target !== null) {
+                const val = PIECE_VALUE[target] ?? 0;
+                moveValue += val;
+                if (val > bestValue) {
+                    bestValue = val;
+                    bestMoves = [move];
+                } else if (val === bestValue) {
+                    bestMoves.push(move);
+                }
+            } else if (bestMoves.length === 0) {
+                bestMoves.push(move);
+            }
+        }
+
+        if (bestMoves.length > 0) {
+            const nonKingMoves = bestMoves.filter(m => squarePiece(board, m.substring(0, 2)) !== 'k');
+            if (nonKingMoves.length > 0) {
+                return nonKingMoves[Math.floor(Math.random() * nonKingMoves.length)];
+            }
+            return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+        }
+        return legalMoves[Math.floor(Math.random() * legalMoves.length)];
+    }
+
+    // Hard: Uses a point system to determine if capture is worth
+    async function getHardMove(legalMoves, board) {
+        let bestScore = -Infinity;
+        let bestMoves = [];
+
+        for (const move of legalMoves) {
+            const from = move.substring(0, 2);
+            const to = move.substring(2, 4);
+            const movingPiece = squarePiece(board, from);
+            const targetPiece = squarePiece(board, to);
+
+            let score = 0;
+
+            if (movingPiece === 'k') {
+                score -= 5;
+            }
+
+            if (targetPiece !== null) {
+                score += PIECE_VALUE[targetPiece] || 0;
+            }
+
+            const simulatedBoard = board.map(row => [...row]);
+            const fromRank = 8 - parseInt(from[1]);
+            const toRank = 8 - parseInt(to[1]);
+            const fromFile = from.charCodeAt(0) - 97;
+            const toFile = to.charCodeAt(0) - 97;
+
+            simulatedBoard[toRank][toFile] = movingPiece;
+            simulatedBoard[fromRank][fromFile] = null;
+
+            let kingInCheck = false;
+            let kingPos = null;
+
+            for (let r = 0; r < 8; r++) {
+                for (let f = 0; f < 8; f++) {
+                    if (simulatedBoard[r][f] === 'k') {
+                        kingPos = String.fromCharCode(97 + f) + (8 - r);
+                        break;
+                    }
+                }
+            }
+
+            if (kingPos && squareIsAttacked(simulatedBoard, kingPos, true)) {
+                score -= 10;
+                kingInCheck = true;
+            }
+
+            if (squareIsAttacked(simulatedBoard, to, true)) {
+                const movingValue = PIECE_VALUE[movingPiece] || 0;
+                const targetValue = targetPiece ? (PIECE_VALUE[targetPiece] || 0) : 0;
+                const netGain = targetValue - movingValue;
+
+                if (netGain >= 0) {
+                    score += netGain + 0.3;
+                } else {
+                    score += netGain * 0.5;
+                }
+            }
+
+            const pieceType = movingPiece.toLowerCase();
+            if (pieceType !== 'k' && pieceType !== 'p') {
+                const rank = parseInt(to[1]);
+                if ((movingPiece === 'n' || movingPiece === 'b') && (rank === 3 || rank === 4)) {
+                    score += 0.2;
+                }
+            }
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestMoves = [move];
+            } else if (Math.abs(score - bestScore) < 0.001) {
+                bestMoves.push(move);
+            }
+        }
+
+        if (bestMoves.length > 0) {
+            return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+        }
+
+        return legalMoves[Math.floor(Math.random() * legalMoves.length)];
+    }
+
+    async function getAiMove(legalMoves) {
+        const stateRes = await fetch("/state?mode=ai");
+        const state = await stateRes.json();
+        const board = parseFenBoard(state.fen);
+
+        switch (selectedDifficulty) {
+            case "easy": return getEasyMove(legalMoves, board);
+            case "medium": return getMediumMove(legalMoves, board);
+            case "hard": return getHardMove(legalMoves, board);
+            default: return getEasyMove(legalMoves, board);
+        }
+    }
+
+    // Start Game
+    async function startAiGame() {
+        const resetResponse = await fetch("/reset?mode=ai", { method: "POST" });
+        const resetState = await resetResponse.json();
+        legalMoves = resetState.legal_moves || [];
+
+        document.getElementById("ai-lobby").style.display = "none";
+        document.getElementById("game-area").style.display = "block";
+
+        const badge = document.getElementById("difficulty-badge");
+        badge.textContent = selectedDifficulty.toUpperCase();
+        badge.className = "difficulty-badge " + selectedDifficulty;
+
+        playerTurn = true;  // player is always white, always goes first
+
+        chess = initChessGame({
+            elementId: "board",
+            orientation: "white",
+            fen: "start",
+            draggable: true,
+            legalMoves: legalMoves,
+            canShowLegalMoves: () => !gameOver && playerTurn,
+            onPromotion: () => askPromotion(),
+            onDrop: async (source, target, piece, move) => {
+                if (gameOver || !playerTurn) return "snapback";
+
+                const res = await fetch("/move", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ move, mode: "ai" })
+                });
+
+                const data = await res.json();
+                if (!data.success) return "snapback";
+
+                legalMoves = data.legal_moves || [];
+                chess.setLegalMoves(legalMoves);
+                chess.setPosition(data.fen);
+                renderCaptured(data.fen);
+                logMove(data.history[data.history.length - 1]);
+                playMoveSound();
+                lastHistoryLength = data.history.length;
+
+                if (data.game_over) { endGame(data.winner ? data.winner + " wins!" : "Draw!"); return; }
+
+                playerTurn = false;
+                updateTurnIndicator();
+                await doAiMove();
+            }
+        });
+
+        updateTurnIndicator();
+        startBackgroundMusic();
+
+        window.voiceParseTranscript = async (transcript) => {
+            const res = await fetch("/voice-parse", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ transcript, mode: "ai" })
+            });
+            return res.json();
+        };
+
+        window.voiceSubmitPendingMove = async (pendingMove) => {
+            if (gameOver || !playerTurn) return { success: false };
+            const res = await fetch("/move", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ move: pendingMove.uci, mode: "ai" })
+            });
+            const data = await res.json();
+            if (data.success) {
+                legalMoves = data.legal_moves || [];
+                chess.setLegalMoves(legalMoves);
+                chess.setPosition(data.fen);
+                renderCaptured(data.fen);
+                logMove(data.history[data.history.length - 1]);
+                playMoveSound();
+                lastHistoryLength = data.history.length;
+                if (data.game_over) { endGame(data.winner ? data.winner + " wins!" : "Draw!"); return data; }
+                playerTurn = false;
+                updateTurnIndicator();
+                await doAiMove();
+            }
+            return data;
+        };
+
+        window.voiceSubmitPendingUndo = async () => {
+            if (gameOver || !playerTurn || !chess) {
+                return { success: false, error: "Cannot undo right now." };
+            }
+            if (lastHistoryLength < 2) {
+                return { success: false, error: "No moves to undo." };
+            }
+
+            await fetch("/undo?mode=ai", { method: "POST" });
+            const res = await fetch("/undo?mode=ai", { method: "POST" });
+            const data = await res.json();
+            if (!data.success) return data;
+
+            legalMoves = data.legal_moves || [];
+            chess.setLegalMoves(legalMoves);
+            chess.setPosition(data.fen);
+            lastHistoryLength = data.history ? data.history.length : 0;
+
+            const log = document.getElementById("game-log");
+            log.innerHTML = "";
+            (data.history || []).forEach(san => logMove(san));
+
+            playMoveSound();
+            playerTurn = true;
+            updateTurnIndicator();
+            return data;
+        };
+
+        window.onVoiceMoveResult = async (data) => {
+            if (data.success) {
+                legalMoves = data.legal_moves || [];
+                chess.setLegalMoves(legalMoves);
+                chess.setPosition(data.fen);
+                renderCaptured(data.fen);
+                lastHistoryLength = data.history ? data.history.length : lastHistoryLength;
+            }
+        };
+
+        window.refreshVoiceBoard = async () => {
+            const res = await fetch("/state?mode=ai");
+            const data = await res.json();
+            legalMoves = data.legal_moves || [];
+            chess.setLegalMoves(legalMoves);
+            chess.setPosition(data.fen);
+        };
+
+        setTimeout(() => {
+            if (typeof enableVoiceMode === "function") enableVoiceMode(true);
+        }, 150);
+    }
+
+    // AI Turn
+    async function doAiMove() {
+        if (gameOver) return;
+        setAiThinking(true);
+        await new Promise(r => setTimeout(r, 350));
+
+        const stateRes = await fetch("/state?mode=ai");
+        const state    = await stateRes.json();
+
+        if (state.game_over) {
+            endGame(state.winner ? state.winner + " wins!" : "Draw!");
+            setAiThinking(false);
+            return;
+        }
+
+        const aiLegalMoves = state.legal_moves;
+
+        if (!aiLegalMoves || aiLegalMoves.length === 0) {
+            endGame("Draw or stalemate!");
+            setAiThinking(false);
+            return;
+        }
+
+        const chosenMove = await getAiMove(aiLegalMoves);
+
+        const res  = await fetch("/move", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ move: chosenMove, mode: "ai" })
+        });
+        const data = await res.json();
+        setAiThinking(false);
+
+        if (!data.success) return;
+
+        legalMoves = data.legal_moves || [];
+        chess.setLegalMoves(legalMoves);
+        chess.setPosition(data.fen);
+        logMove(data.history[data.history.length - 1]);
+        playMoveSound();
+        lastHistoryLength = data.history.length;
+
+        if (data.game_over) { endGame(data.winner ? data.winner + " wins!" : "Draw!"); return; }
+
+        playerTurn = true;
+        updateTurnIndicator();
+    }
+
+    // UI
+    function updateTurnIndicator() {
+        document.getElementById("turn-indicator").textContent =
+            gameOver ? "" : (playerTurn ? "Your turn" : "AI is thinking...");
+    }
+
+    function setAiThinking(on) {
+        document.getElementById("ai-thinking").textContent = on ? "Calculating move..." : "";
+    }
+
+    function logMove(san) {
+        if (!san) return;
+        const log   = document.getElementById("game-log");
+        const entry = document.createElement("div");
+        entry.textContent = san;
+        log.appendChild(entry);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function endGame(message) {
+        gameOver = true;
+        document.getElementById("turn-indicator").textContent = message;
+    }
+
+    function resignAiGame() {
+        if (gameOver) return;
+        endGame("You resigned.");
+    }
+
+    async function undoAiGameMove() {
+        if (gameOver || !playerTurn || !chess) return;
+        if (lastHistoryLength < 2) return;
+
+        await fetch("/undo?mode=ai", { method: "POST" });
+        const res = await fetch("/undo?mode=ai", { method: "POST" });
+        const data = await res.json();
+        if (!data.success) return;
+
+        legalMoves = data.legal_moves || [];
+        chess.setLegalMoves(legalMoves);
+        chess.setPosition(data.fen);
+        lastHistoryLength = data.history ? data.history.length : 0;
+
+        const log = document.getElementById("game-log");
+        log.innerHTML = "";
+        (data.history || []).forEach(san => logMove(san));
+
+        playMoveSound();
+        playerTurn = true;
+        updateTurnIndicator();
+    }
+
+    function applyAiVoiceStartRequest() {
+        const shouldAutoStart = sessionStorage.getItem("speechChessAiAutoStart") === "1";
+        const requestedDifficulty = sessionStorage.getItem("speechChessAiDifficulty") || "easy";
+
+        if (!shouldAutoStart) {
+            return;
+        }
+
+        sessionStorage.removeItem("speechChessAiAutoStart");
+        sessionStorage.removeItem("speechChessAiDifficulty");
+
+        const difficulty = ["easy", "medium", "hard"].includes(requestedDifficulty)
+            ? requestedDifficulty
+            : "easy";
+        const difficultyButton = document.getElementById(`diff-${difficulty}`);
+
+        if (difficultyButton) {
+            selectDifficulty(difficulty, difficultyButton);
+        }
+
+        setTimeout(function () {
+            startAiGame();
+        }, 150);
+    }
+
+    applyAiVoiceStartRequest();
+</script>
+</div>
+</body>
+</html>
