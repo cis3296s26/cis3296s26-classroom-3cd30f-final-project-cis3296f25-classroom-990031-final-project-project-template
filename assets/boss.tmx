@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="20" height="12" tilewidth="16" tileheight="16" infinite="0" nextlayerid="12" nextobjectid="77">
+ <tileset firstgid="1" name="spritesheet" tilewidth="32" tileheight="32" tilecount="318" columns="53">
+  <image source="Maps/spritesheet.png" width="1696" height="192"/>
+ </tileset>
+ <tileset firstgid="319" name="Dungeon Tile Set" tilewidth="32" tileheight="32" tilecount="63" columns="7">
+  <image source="Maps/Dungeon Tile Set.png" width="240" height="288"/>
+ </tileset>
+ <layer id="11" name="Tile Layer 1" width="20" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,347,348,0,0,0,0,0,0,347,348,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="2" name="collision">
+  <object id="1" x="596" y="18"/>
+  <object id="17" x="3" y="489"/>
+  <object id="20" x="3" y="489"/>
+  <object id="19" x="58" y="468" width="1" height="1"/>
+  <object id="22" x="32" y="642" width="17" height="45"/>
+  <object id="24" x="22.5" y="260.5"/>
+  <object id="25" x="39" y="293.5"/>
+  <object id="27" x="24.5" y="218.5"/>
+  <object id="32" x="79" y="95.5" width="34" height="6"/>
+  <object id="33" x="207.5" y="96" width="33.5" height="6"/>
+  <object id="63" x="16.1308" y="141.631" width="289.525" height="54.3929"/>
+  <object id="74" x="11.2153" y="134.333" width="297.166" height="2.52344"/>
+ </objectgroup>
+ <objectgroup id="3" name="walls">
+  <object id="2" x="571" y="18"/>
+  <object id="64" x="321.767" y="-0.14415" width="1.37952" height="150.065"/>
+  <object id="65" x="319.18" y="0.10085" width="1.37952" height="150.245"/>
+  <object id="69" x="-1.46227" y="1.7335" width="1.37952" height="150.065"/>
+  <object id="70" x="-4.04927" y="1.9785" width="1.37952" height="150.245"/>
+  <object id="72" x="0.884334" y="-17.2792" width="1.37952" height="150.065"/>
+  <object id="73" x="317.026" y="-16.6258" width="1.37952" height="150.245"/>
+ </objectgroup>
+ <objectgroup id="4" name="spike">
+  <object id="3" x="617" y="21"/>
+ </objectgroup>
+ <objectgroup id="5" name="ladder">
+  <object id="4" x="528" y="-39"/>
+ </objectgroup>
+ <objectgroup id="6" name="chest1">
+  <object id="5" x="582" y="-29"/>
+ </objectgroup>
+ <objectgroup id="7" name="chest2">
+  <object id="6" x="612" y="-27"/>
+ </objectgroup>
+ <objectgroup id="8" name="first_door">
+  <object id="7" x="592" y="-72"/>
+ </objectgroup>
+ <objectgroup id="9" name="last_door">
+  <object id="8" x="639" y="-58"/>
+ </objectgroup>
+</map>

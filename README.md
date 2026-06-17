@@ -1,28 +1,28 @@
-# Project Name
-Put here a short paragraph describing your project. 
-Adding an screenshot or a mockup of your application in action would be nice.  
+# BloodBound: 2D Platformer
+   For bored gamers who are looking for something fun in their spare time, without spending any money, Bloodbound is a new 2D platformer that is fully free and open source. Unlike other platformers from publishers like Nintendo, which come at a high cost, Bloodbound is free and accessible to all who wish to play or contribute.  
 
-![This is a screenshot.](images.png)
-# How to run
-Provide here instructions on how to use your application.   
-- Download the latest binary from the Release section on the right on GitHub.  
-- On the command line uncompress using
+## How to run
+1.) Install most recent java SE version
+https://www.oracle.com/java/technologies/downloads/
+
+2.) Download .jar file from most recent release page
+
+3.) If your are on mac run this command in your terminal: 
+```bash
+xattr -d com.apple.quarantine ~/Downloads/GameDemo-1.0.0.jar
 ```
-tar -xzf  
-```
-- On the command line run with
-```
-./hello
-```
-- You will see Hello World! on your terminal. 
+
+4.) Double click on the jar and run!
+
+
+_**Enjoy!**_
 
 # How to contribute
-Follow this project board to know the latest status of the project: [http://...]([http://...])  
+Needed resources:
+- Tiled (for map editing)
+- LibGDX for the project
+- Most recent JRE
+- launch4j to bundle and release
 
-### How to build
-- Use this github repository: ... 
-- Specify what branch to use for a more stable release or for cutting edge development.  
-- Use InteliJ 11
-- Specify additional library to download if needed 
-- What file and target to compile and run. 
-- What is expected to happen when the app start. 
+
+Follow this project board to know the latest status of the project: [https://github.com/orgs/cis3296s26/projects/27/views/2]
